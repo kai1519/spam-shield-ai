@@ -41,3 +41,4 @@ logs/
 
 # OS
 Thumbs.db
+spam-detector/data/spam.csv
