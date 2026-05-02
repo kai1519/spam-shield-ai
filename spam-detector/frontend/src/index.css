@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 min-h-screen transition-colors duration-300;
+  }
+
+  /* Fix: html.dark body — correct specificity when dark is on <html> */
+  html.dark body {
+    background: black;
+  }
+
+  html.dark {
+    color-scheme: dark;
+    background: black;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/90 backdrop-blur-lg border-2 border-white/30 shadow-2xl;
+  }
+
+  html.dark .glass-card {
+    @apply bg-black/95 border-gray-800;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold py-3 px-6 rounded-xl transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100;
+  }
+
+  .badge-spam {
+    @apply bg-red-100 text-red-700 border-2 border-red-300 font-black;
+  }
+
+  html.dark .badge-spam {
+    @apply bg-red-950/60 text-red-300 border-red-800;
+  }
+
+  .badge-ham {
+    @apply bg-green-100 text-green-700 border-2 border-green-300 font-black;
+  }
+
+  html.dark .badge-ham {
+    @apply bg-green-950/60 text-green-300 border-green-800;
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
